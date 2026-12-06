@@ -44,8 +44,8 @@ function main(): void {
   const shotsDir = join(root, 'screenshots');
   if (!existsSync(gameDir)) throw new Error('main.ts: game/ is missing from the repository');
   if (!existsSync(shotsDir)) throw new Error('main.ts: screenshots/ is missing from the repository');
-  if (existsSync(out)) rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
+  for (const name of readdirSync(out)) rmSync(join(out, name), { recursive: true, force: true });
   copyTree(join(root, 'game'), join(out, 'game'));
   copyTree(join(root, 'screenshots'), join(out, 'screenshots'));
   const dossier = buildDossier(out, {
